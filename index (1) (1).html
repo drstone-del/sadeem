@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>السديم — حساب مشاريع الديكور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--card:#141418;--field:#0f0f12;--line:#2b2820;--gold:#d4af37;--gold2:#f3d97a;--text:#f2eee3;--mute:#a39d8c;--bad:#ff7a6b;--good:#7fd69a}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,.brand{font-family:"Reem Kufi",Tajawal,sans-serif;color:var(--gold)}
+h2{font-size:1.15rem;margin-bottom:10px}
+h3{font-size:1rem;color:var(--gold2);margin-bottom:8px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+label{display:block;font-size:.85rem;color:var(--mute);min-width:0}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--text);font-size:1rem}
+button{cursor:pointer;border:1px solid var(--line);background:#1b1a17;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:500}
+button.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#141004;border:0;font-weight:700}
+button.ghost{background:transparent}
+button.danger{color:var(--bad)}
+button.x{padding:0;width:44px;flex:none;color:var(--bad);align-self:end}
+button:disabled{opacity:.5;cursor:wait}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.full{grid-column:1/-1}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.grow{flex:1;min-width:140px}
+.sub{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.mute{color:var(--mute);font-size:.88rem}
+.center{max-width:420px;margin:0 auto;padding:40px 16px}
+.center form label{margin-bottom:10px}
+input[type=checkbox]{accent-color:var(--gold)}
+.hero{text-align:center;margin-bottom:22px;padding:24px 0;background:radial-gradient(60% 70% at 50% 50%,rgba(212,175,55,.2),transparent 70%)}
+.hero .brand{font-size:3.4rem;line-height:1.3}
+header{position:sticky;top:0;z-index:5;background:rgba(10,10,12,.96);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 16px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header .brand{font-size:1.6rem}
+main{max-width:1100px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
+nav{position:fixed;bottom:0;inset-inline:0;z-index:6;background:#101013;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;color:var(--mute);padding:6px 2px;font-size:.82rem;min-height:52px}
+nav button.on{color:var(--gold);background:rgba(212,175,55,.12);font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips button.on{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.14)}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button{flex:1;padding:6px;font-size:.88rem}
+.seg button.on{background:var(--gold);color:#141004;border-color:var(--gold);font-weight:700}
+.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border:0}
+.line b{white-space:nowrap}
+.big{font-size:1.2rem;color:var(--gold2)}
+.neg{color:var(--bad)!important}.pos{color:var(--good)!important}
+.price-row{display:grid;gap:8px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 44px}
+.mat{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;z-index:20;max-width:460px;margin:auto;background:#222016;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;text-align:center}
+#print{display:none}
+@media(min-width:760px){
+  .chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:start}
+  .cols>aside{position:sticky;top:76px}
+  .mat{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;color:#000;font-size:12pt}
+  body>*:not(#print){display:none!important}
+  #print{display:block}
+  #print h1,#print h2,#print h3{color:#6e5408;margin:8px 0}
+  #print table{width:100%;border-collapse:collapse;margin:8px 0 14px}
+  #print th,#print td{border:1px solid #999;padding:5px 8px;text-align:right;vertical-align:top}
+  #print th{background:#f3ead0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print tr{break-inside:avoid}
+  #print .head{display:flex;justify-content:space-between;border-bottom:3px solid #b8901f;padding-bottom:8px}
+}
+<style>
+:root{--bg:#09090c;--card:#111115;--field:#18181d;--line:#2c2718}
+body{background:var(--bg)}
+header{position:static;display:block;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;background:transparent;border:0}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .brand{font-size:2.4rem;line-height:1.2}
+.hmid{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hsub{font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60vw}
+.pill{align-self:flex-start;background:rgba(127,214,154,.13);border:1px solid rgba(127,214,154,.5);color:var(--good);border-radius:99px;padding:1px 12px;font-size:.85rem}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hbtns button{border-radius:16px;border-color:#4a3f17;color:var(--gold2);background:#17150d;padding:8px 14px}
+.hbtns button.on{background:rgba(212,175,55,.2)}
+.hbtns button.gold{color:#141004}
+main{padding-bottom:150px}
+.card{border-radius:28px;padding:18px;border-color:#232019}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-h h2{margin:0;color:var(--text);font-family:Tajawal,sans-serif;font-weight:700;font-size:1.2rem}
+.badge{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#141004;display:grid;place-items:center;font-weight:700}
+.inner{background:#0d0d10;border:1px solid #3a3217;border-radius:22px;padding:14px;margin-bottom:12px}
+.inner h3{color:var(--gold2)}
+input,select,textarea{border-radius:16px;background:var(--field)}
+.chips button.tc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border-radius:20px;padding:14px;background:#17171c;min-height:84px;justify-content:center}
+.chips button.tc b{font-size:1.05rem}
+.chips button.tc small{color:var(--mute);font-size:.8rem;font-weight:400}
+.chips button.tc.on{border:2px solid var(--gold);background:rgba(212,175,55,.1)}
+.chips button.tc.on b{color:var(--gold2)}
+.seg{background:#0d0d10;border-radius:18px;padding:6px;border:1px solid #232019}
+.seg button{border:0;background:transparent;border-radius:14px;min-height:50px}
+.qtybox{border:1px solid #4a3f17;background:#14120a;border-radius:20px;padding:12px 16px;margin-top:6px}
+.qtybox .big{font-size:2rem;color:var(--gold2);margin:0}
+button.blue{background:#0f1a2c;border-color:#27456f;color:#7fb2ff}
+button.wa{background:#079669;color:#fff;border:0;font-weight:700;min-height:54px;font-size:1.05rem;border-radius:18px}
+.empty{border:2px dashed #2c2718;border-radius:20px;padding:30px 12px;text-align:center;color:var(--mute);margin-bottom:12px}
+.bar{position:fixed;bottom:0;inset-inline:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#0c0c0f;border-top:2px solid #3a3217}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;background:#111a17;border:1px solid #1f4a3a;border-radius:16px;padding:8px 2px;min-height:78px}
+.tile span{font-size:.72rem;color:var(--mute);line-height:1.2}
+.tile b{font-size:1rem;overflow-wrap:anywhere}
+.tile small{font-size:.7rem;color:var(--mute)}
+.tile.g{background:#1d1a0c;border:2px solid var(--gold)}.tile.g b{color:var(--gold2)}
+.tile.b{background:#0f1726;border-color:#27456f}.tile.b b{color:#7fb2ff}
+.tile.pos b{color:var(--good)}.tile.neg b{color:var(--bad)}
+#toast{bottom:110px}
+
+.brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.brands button.tc{min-height:92px;padding:12px;border-radius:18px;background:#17171c;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start}
+.brands button.tc small{color:var(--gold2);font-size:.8rem}
+.brands button.tc.on{border:2px solid var(--gold);background:#2a230a}
+@media(min-width:760px){main{max-width:760px}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{padding-inline:max(10px,calc(50% - 380px))}}
+</style>
+</head>
+<body>
+<div id="app"><p class="center mute">جارٍ التحميل…</p></div>
+<div id="toast" role="status" hidden></div>
+<div id="print"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+/* ضع بيانات مشروعك هنا (المفتاح العام فقط: publishable أو anon) */
+const SUPABASE_URL = 'https://iqwswlqdqegxsbpbifwc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Usn5EQII4D-dIvXGzwL7CA_c1VTKmgo';
+
+const TYPES = {
+  gypsum:['جبس بورد كامل','area'], box:['بوكس جبس بورد طولي','linear'], wood:['بديل خشب','area'],
+  marble:['بديل رخام','area'], chip:['بديل شيبورد','area'], paint:['أصباغ عادية','walls'],
+  velvet:['عزل فلفيت','walls'], profile:['عزل بروفايل','linear']
+};
+const MODES = {area:'طول × عرض', linear:'طولي فقط', walls:'جدران (محيط × ارتفاع)'};
+const CATS = {paint:'صبغ', putty:'معجون', board:'ألواح', other:'أخرى'};
+const UNITS = ['عبوة','سطل','كيس','لوح','قطعة','متر','كغم','أنبوب'];
+const PAY = {lump:'مبلغ مقطوع', meter:'حسب المتر', day:'يومية'};
+const SEED = [['paint','جوتن','عبوة'],['paint','سمارت','عبوة'],['paint','فوري','عبوة'],['paint','بوتيك','عبوة'],['paint','ناشيونال','عبوة'],['paint','جولدن','عبوة'],['putty','معجون ساتن','كيس'],['board','لوح جبس بورد','لوح']];
+
+/* ---------- أدوات ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => {
+  const s = String(v ?? '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776)
+    .replace(/٫/g,'.').replace(/[,،٬\s]/g,'');
+  const n = parseFloat(s); return Number.isFinite(n) && n > 0 ? n : 0;
+};
+const fmt = n => (Math.round(n * 100) / 100).toLocaleString('en-US');
+const kMode = () => S.settings.units==='k';
+const short = n => kMode() ? fmt(n/1000) : fmt(n);
+const curTxt = () => (kMode()?'ألف ':'') + esc(S.settings.currency);
+const money = n => `⁦${short(n)}⁩ ${curTxt()}`;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const today = () => new Date().toLocaleDateString('en-GB');
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch{ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch{} }
+};
+let toastTimer;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.hidden=true, msg.length>60?20000:3500); }
+
+/* ---------- الحالة ---------- */
+const newItem = (type='gypsum') => ({id:uid(), type, mode:TYPES[type][1], title:'', L:'', W:'', count:'1', perimeter:'', height:'', roomL:'', roomW:'', ceiling:false,
+  openings:[], rateMode:'meter', rate:'', fixed:'', materials:[], supplies:[], transport:'', wasteMode:'percent', waste:'', workers:[]});
+const typeName = it => TYPES[it.type][0] + (it.mode==='walls'&&it.ceiling?' (مع السقف)':'');
+const newProject = () => ({id:null, name:'', client:'', phone:'', notes:'', generalTransport:'', chargeTransport:false, items:[]});
+let S, db = null, sb = null;
+function reset(){ S = {user:null, tab:'main', item:newItem(), editing:false, project:newProject(), dirty:false, prices:[], projects:[], settings:{company:'', currency:'د.ع'}}; }
+reset();
+
+/* ---------- الحسابات ---------- */
+function calcItem(it){
+  let qty = 0, gross = 0, cut = 0, ceil = 0, per = 0;
+  if(it.mode==='area') qty = num(it.L)*num(it.W)*(num(it.count)||1);
+  else if(it.mode==='linear') qty = num(it.L)*(num(it.count)||1);
+  else {
+    const L = num(it.roomL), W = num(it.roomW);
+    per = L&&W ? 2*(L+W) : num(it.perimeter);
+    gross = per*num(it.height);
+    ceil = it.ceiling ? L*W : 0;
+    cut = it.openings.reduce((a,o)=>a+num(o.w)*num(o.h)*num(o.n),0);
+    qty = Math.max(0, gross-cut) + ceil;
+  }
+  const unit = it.mode==='linear' ? 'م.ط' : 'م²';
+  const client = it.rateMode==='meter' ? qty*num(it.rate) : num(it.fixed);
+  const materials = it.materials.reduce((a,m)=>a+num(m.qty)*num(m.price),0);
+  const supplies = it.supplies.reduce((a,m)=>a+num(m.amount),0);
+  const transport = num(it.transport);
+  const waste = it.wasteMode==='percent' ? materials*num(it.waste)/100 : num(it.waste);
+  const workers = it.workers.map(w => {
+    const meters = String(w.meters ?? '').trim()==='' ? qty : num(w.meters);
+    const due = w.pay==='lump' ? num(w.amount) : w.pay==='meter' ? num(w.rate)*meters : num(w.rate)*num(w.days);
+    return {name:(w.name||'').trim()||'عامل بلا اسم', pay:w.pay, due};
+  });
+  const wages = workers.reduce((a,w)=>a+w.due,0);
+  const costs = materials+supplies+transport+waste;
+  return {qty,gross,cut,ceil,per,unit,client,materials,supplies,transport,waste,workers,wages,costs,profit:client-costs-wages};
+}
+function calcProject(p){
+  const rows = p.items.map(it => ({it, c:calcItem(it)}));
+  const sum = k => rows.reduce((a,r)=>a+r.c[k],0);
+  const gt = num(p.generalTransport);
+  const charged = p.chargeTransport ? gt : 0;
+  const client = sum('client')+charged, costs = sum('costs')+gt, wages = sum('wages');
+  const who = new Map();
+  rows.forEach(r => r.c.workers.forEach(w => who.set(w.name, (who.get(w.name)||0)+w.due)));
+  return {rows,client,costs,wages,gt,charged,profit:client-costs-wages,workers:[...who]};
+}
+
+/* ---------- حساب المواد ---------- */
+const FACTORS = [
+  ['الجبس بورد', [['boardW','عرض اللوح (م)',1.2],['boardL','طول اللوح (م)',2.4],['mainSp','المسافة بين الچنا (م)',1.2],['mainLen','طول قطعة الچنا (م)',3],
+    ['omegaSp','المسافة بين الأوميغا (م)',0.4],['omegaLen','طول قطعة الأوميغا (م)',3],['angleLen','طول الزاوية (م)',3],['hangSp','المسافة بين التعاليق (م)',1.2],
+    ['screws','براغي لكل م²',17],['tape','شريط فواصل (م) لكل م²',1.2],['compound','معجون فواصل (كغم) لكل م²',0.5],['boxDev','عرض ألواح البوكس المفرودة (م)',0.6]]],
+  ['الأصباغ', [['paintCov','السطل يغطي (م² للوجه)',150],['coats','عدد أوجه الصبغ',2],['primerCov','سطل الأساس يغطي (م²)',150],
+    ['puttyKg','المعجون (كغم لكل م²)',1],['puttyBag','وزن كيس المعجون (كغم)',20],['velvetCov','سطل الفلفيت يغطي (م² للوجه)',50],['velvetCoats','أوجه الفلفيت',1]]],
+  ['البدائل والبروفايل', [['woodW','عرض لوح بديل الخشب (م)',0.16],['woodL','طوله (م)',2.9],['marbleW','عرض لوح بديل الرخام (م)',1.22],['marbleL','طوله (م)',2.44],
+    ['chipW','عرض لوح الشيبورد (م)',1.22],['chipL','طوله (م)',2.44],['glue','أنبوب اللاصق يغطي (م²)',1.5],['profLen','طول قطعة البروفايل (م)',3]]],
+  ['التالف المتوقع %', [['wBoard','ألواح الجبس',10],['wMetal','الحديد',5],['wPaint','الأصباغ والمعجون',8],['wPanel','البدائل والبروفايل',10],['wSmall','البراغي والشريط واللاصق',5]]]
+];
+const DEF = Object.fromEntries(FACTORS.flatMap(([,l]) => l.map(([k,,v]) => [k,v])));
+const factor = k => {
+  const v = S.settings.calc?.[k];
+  if(v===undefined || String(v).trim()==='') return DEF[k];
+  return k[0]==='w' && k[1]===k[1].toUpperCase() ? num(v) : (num(v) || DEF[k]);
+};
+/* تعيد الكمية الصافية لكل مادة بوحدة الشراء ونسبة تالفها */
+function estimate(it){
+  const F = factor, c = calcItem(it), out = [];
+  const add = (name,unit,net,w) => { if(net>0) out.push({name,unit,net,w:F(w)}); };
+  const paintItem = S.prices.find(p=>p.id===it.paintId);
+  if(it.type==='gypsum'){
+    if(it.mode!=='area') return {out, why:'حساب مواد الجبس بورد يحتاج طريقة «طول × عرض»'};
+    const L=num(it.L), W=num(it.W), n=num(it.count)||1, A=c.qty;
+    if(!L||!W) return {out, why:'أدخل الطول والعرض'};
+    add('لوح جبس بورد','لوح',A/(F('boardW')*F('boardL')),'wBoard');
+    add('چنا','قطعة',Math.ceil(W/F('mainSp')-1e-9)*L*n/F('mainLen'),'wMetal');
+    add('أوميغا','قطعة',Math.ceil(L/F('omegaSp')-1e-9)*W*n/F('omegaLen'),'wMetal');
+    add('زاوية حديد','قطعة',2*(L+W)*n/F('angleLen'),'wMetal');
+    add('تعاليق','قطعة',A/(F('mainSp')*F('hangSp')),'wSmall');
+    add('براغي','قطعة',A*F('screws'),'wSmall');
+    add('شريط فواصل','متر',A*F('tape'),'wSmall');
+    add('معجون فواصل','كغم',A*F('compound'),'wSmall');
+  } else if(it.type==='box'){
+    if(it.mode!=='linear') return {out, why:'حساب البوكس يحتاج طريقة «طولي فقط»'};
+    const T=c.qty, area=T*F('boxDev');
+    add('لوح جبس بورد','لوح',area/(F('boardW')*F('boardL')),'wBoard');
+    add('زاوية حديد','قطعة',4*T/F('angleLen'),'wMetal');
+    add('أوميغا','قطعة',T?(Math.ceil(T/0.6)+1)*F('boxDev')/F('omegaLen'):0,'wMetal');
+    add('براغي','قطعة',area*F('screws'),'wSmall');
+  } else if(it.type==='profile'){
+    if(it.mode!=='linear') return {out, why:'حساب البروفايل يحتاج طريقة «طولي فقط»'};
+    add('قطعة بروفايل','قطعة',c.qty/F('profLen'),'wPanel');
+  } else {
+    if(it.mode==='linear') return {out, why:'حساب هذه المادة يحتاج مساحة (م²)'};
+    const A=c.qty;
+    if(it.type==='paint' || it.type==='velvet'){
+      const velvet = it.type==='velvet';
+      add(paintItem?.brand || (velvet?'صبغ فلفيت':'صبغ'), paintItem?.unit || 'سطل', A*F(velvet?'velvetCoats':'coats')/F(velvet?'velvetCov':'paintCov'),'wPaint');
+      add('أساس','سطل',A/F('primerCov'),'wPaint');
+      add('معجون ساتن','كيس',A*F('puttyKg')/F('puttyBag'),'wPaint');
+    } else {
+      const k=it.type, label={wood:'لوح بديل خشب',marble:'لوح بديل رخام',chip:'لوح بديل شيبورد'}[k];
+      add(label,'لوح',A/(F(k+'W')*F(k+'L')),'wPanel');
+      add('لاصق','أنبوب',A/F('glue'),'wSmall');
+    }
+  }
+  return {out, why: out.length?'':'أدخل القياسات'};
+}
+const buy = m => Math.ceil(m.net*(1+m.w/100) - 1e-9);
+const matLine = m => line(esc(m.name), `${fmt(buy(m))} ${m.unit}<br><span class="mute">صافي ${fmt(m.net)} + تالف ${fmt(m.net*m.w/100)}</span>`);
+function projectMaterials(p){
+  const all = new Map();
+  p.items.forEach(it => estimate(it).out.forEach(m => {
+    const k=m.name+'|'+m.unit, t=all.get(k) || {name:m.name,unit:m.unit,net:0,waste:0};
+    t.net+=m.net; t.waste+=m.net*m.w/100; all.set(k,t);
+  }));
+  return [...all.values()].map(t => ({...t, w:t.waste/t.net*100}));
+}
+
+/* ---------- طبقة البيانات ---------- */
+const ok = r => { if(r.error) throw r.error; return r.data; };
+const cloudDb = () => ({
+  listPrices: async () => ok(await sb.from('price_items').select('*').order('created_at')),
+  addPrices: async rows => ok(await sb.from('price_items').insert(rows).select()),
+  updatePrice: async (id,v) => { if(!ok(await sb.from('price_items').update(v).eq('id',id).select()).length) throw new Error('لم يُحفظ السعر'); },
+  deletePrice: async id => ok(await sb.from('price_items').delete().eq('id',id)),
+  listProjects: async () => ok(await sb.from('projects').select('id,name,client,client_total,profit,updated_at').order('updated_at',{ascending:false})),
+  getProject: async id => ok(await sb.from('projects').select('*').eq('id',id).single()),
+  saveProject: async (id,row) => {
+    if(id){ const d = ok(await sb.from('projects').update({...row,updated_at:new Date().toISOString()}).eq('id',id).select('id')); if(d.length) return d[0].id; }
+    return ok(await sb.from('projects').insert(row).select('id').single()).id;
+  },
+  deleteProject: async id => ok(await sb.from('projects').delete().eq('id',id)),
+  saveSettings: async s => ok(await sb.auth.updateUser({data:s}))
+});
+function demoDb(){
+  const read = () => store.get('sadeem:demo') || {prices:[],projects:[],settings:{}};
+  const write = d => { if(!store.set('sadeem:demo',d)) throw new Error('تعذر الحفظ على هذا الجهاز'); };
+  const edit = fn => { const d=read(); const r=fn(d); write(d); return r; };
+  return {
+    listPrices: async () => read().prices,
+    addPrices: async rows => edit(d => { const n=rows.map(r=>({...r,id:uid()})); d.prices.push(...n); return n; }),
+    updatePrice: async (id,v) => edit(d => Object.assign(d.prices.find(p=>p.id===id),v)),
+    deletePrice: async id => edit(d => { d.prices=d.prices.filter(p=>p.id!==id); }),
+    listProjects: async () => read().projects.slice().sort((a,b)=>b.updated_at.localeCompare(a.updated_at)),
+    getProject: async id => read().projects.find(p=>p.id===id),
+    saveProject: async (id,row) => edit(d => {
+      let p = d.projects.find(x=>x.id===id);
+      if(!p){ p={id:uid()}; d.projects.push(p); }
+      Object.assign(p,row,{updated_at:new Date().toISOString()}); return p.id;
+    }),
+    deleteProject: async id => edit(d => { d.projects=d.projects.filter(p=>p.id!==id); }),
+    saveSettings: async s => edit(d => { d.settings=s; })
+  };
+}
+
+/* ---------- المسودة (منفصلة لكل مستخدم) ---------- */
+const draftKey = () => 'sadeem:draft:' + S.user.id;
+const keepDraft = () => S.user && store.set(draftKey(), {project:S.project, item:S.item, editing:S.editing, dirty:S.dirty});
+const itemTouched = () => { const i=S.item; return !!(i.roomL||i.roomW||i.title||i.L||i.W||i.perimeter||i.height||i.rate||i.fixed||i.materials.length||i.supplies.length||i.workers.length||i.transport||i.waste); };
+
+/* ---------- الدخول ---------- */
+function config(){
+  const saved = store.get('sadeem:config') || {};
+  return {url:SUPABASE_URL||saved.url||'', key:SUPABASE_KEY||saved.key||''};
+}
+function isSecretKey(k){
+  if(k.startsWith('sb_secret_')) return true;
+  try{ return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'; }catch{ return false; }
+}
+function shell(inner){ $('#app').innerHTML = `<div class="center"><div class="hero"><div class="brand">السديم</div><p class="mute">حساب وإدارة مشاريع الديكور والتشطيبات</p></div>${inner}</div>`; }
+function setupScreen(err){
+  shell(`<form id="setup" class="card"><h2>ربط قاعدة البيانات</h2>
+    ${err?`<p class="neg">${esc(err)}</p>`:''}
+    <label>رابط المشروع (Project URL)<input name="url" type="url" dir="ltr" required placeholder="https://xxxx.supabase.co"></label>
+    <label>المفتاح العام (publishable / anon)<input name="key" dir="ltr" required></label>
+    <p class="mute">هذا الربط يُحفظ على هذا الجهاز فقط. ليعمل عند جميع المستخدمين ضع القيمتين داخل الملف.</p><br>
+    <button class="gold" style="width:100%">حفظ الربط</button></form>
+    <button data-act="demo" style="width:100%">تجربة بدون حساب (على هذا الجهاز فقط)</button>`);
+}
+function authScreen(mode='in', msg=''){
+  const t = {in:'تسجيل الدخول', up:'إنشاء حساب', forgot:'استعادة كلمة المرور', new:'كلمة مرور جديدة'}[mode];
+  shell(`<form id="auth" data-mode="${mode}" class="card"><h2>${t}</h2>
+    ${mode==='up'?'<label>اسم الشركة أو الاسم<input name="company" autocomplete="organization"></label>':''}
+    ${mode!=='new'?'<label>البريد الإلكتروني<input name="email" type="email" dir="ltr" required autocomplete="email"></label>':''}
+    ${mode!=='forgot'?`<label>كلمة المرور<input name="password" type="password" dir="ltr" required minlength="6" autocomplete="${mode==='in'?'current-password':'new-password'}"></label>`:''}
+    <p id="authMsg" class="mute">${esc(msg)}</p><br>
+    <button class="gold" style="width:100%">${mode==='forgot'?'إرسال رابط الاستعادة':t}</button></form>
+    <div class="row" style="justify-content:center">
+    ${mode==='in'?'<button class="ghost" data-act="auth" data-v="up">حساب جديد</button><button class="ghost" data-act="auth" data-v="forgot">نسيت كلمة المرور</button>':'<button class="ghost" data-act="auth" data-v="in">العودة للدخول</button>'}
+    ${!SUPABASE_URL?'<button class="ghost" data-act="unlink">تغيير الربط</button>':''}</div>`);
+}
+const arError = e => {
+  const m = e?.message || String(e);
+  if(/invalid login/i.test(m)) return 'البريد أو كلمة المرور غير صحيحة';
+  if(/already registered/i.test(m)) return 'هذا البريد مسجل مسبقاً';
+  if(/not confirmed/i.test(m)) return 'أكّد بريدك الإلكتروني أولاً';
+  if(/rate limit/i.test(m)) return 'محاولات كثيرة، انتظر قليلاً';
+  if(/fetch|network/i.test(m)) return 'تعذر الاتصال، تحقق من الإنترنت ورابط المشروع';
+  if(/relation|schema cache|permission denied|42501/i.test(m)) return `خطأ من قاعدة البيانات [${e?.code||'?'}]: ${m}${e?.hint?' — '+e.hint:''}`;
+  return m;
+};
+
+async function enter(user){
+  reset(); S.user = user;
+  S.settings = {...S.settings, ...(user.user_metadata?.company?{company:user.user_metadata.company}:{}), ...(user.user_metadata?.currency?{currency:user.user_metadata.currency}:{}), calc:user.user_metadata?.calc||{}, units:user.user_metadata?.units||'full'};
+  const d = store.get(draftKey());
+  if(d){ S.project={...newProject(),...d.project}; S.item={...newItem(),...d.item}; S.editing=d.editing; S.dirty=d.dirty; }
+  render();
+  try{
+    const [prices, projects] = await Promise.all([db.listPrices(), db.listProjects()]);
+    if(S.user?.id!==user.id) return;
+    S.prices=prices; S.projects=projects; render();
+  }catch(e){ toast(arError(e)); }
+}
+function startDemo(){
+  db = demoDb(); store.set('sadeem:isDemo',true);
+  enter({id:'demo', email:'وضع التجربة', user_metadata:store.get('sadeem:demo')?.settings||{}});
+}
+function boot(){
+  if(store.get('sadeem:isDemo')) return startDemo();
+  const {url,key} = config();
+  if(!url||!key) return setupScreen();
+  if(!window.supabase) return setupScreen('تعذر تحميل مكتبة Supabase، تحقق من الإنترنت ثم أعد تحميل الصفحة');
+  try{ sb = window.supabase.createClient(url,key); }catch(e){ return setupScreen(arError(e)); }
+  db = cloudDb();
+  let recovering = location.hash.includes('type=recovery');
+  sb.auth.onAuthStateChange((event,session) => setTimeout(() => {
+    if(event==='PASSWORD_RECOVERY'){ recovering=true; reset(); return authScreen('new'); }
+    if(recovering) return;
+    if(session){ if(S.user?.id!==session.user.id) enter(session.user); }
+    else { reset(); if(!$('#auth')) authScreen(); }
+  },0));
+  window.sadeemRecovered = user => { recovering=false; history.replaceState(null,'',location.pathname); enter(user); };
+}
+
+/* ---------- الواجهة ---------- */
+const field = (label, path, val, extra='inputmode="decimal"') => `<label>${label}<input data-f="${path}" value="${esc(val)}" ${extra}></label>`;
+const select = (label, path, val, opts) => `<label>${label}<select data-f="${path}">${Object.entries(opts).map(([k,v])=>`<option value="${esc(k)}" ${k===val?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
+const line = (k,v,cls='') => `<div class="line ${cls}"><span>${k}</span><b>${v}</b></div>`;
+
+const SUB={gypsum:'سقف كامل (م²)',box:'طولي (م.ط)',wood:'شرائح WPC',marble:'ألواح PVC',chip:'ألواح ديكورية',paint:'جدران / أسقف (م²)',velvet:'حساب مستقل (م²)',profile:'حساب مستقل (م.ط)'};
+const sec=(n,title,body,id='')=>`<section class="card sec" ${id?`id="${id}"`:''}><div class="sec-h"><h2>${title}</h2><span class="badge">${n}</span></div>${body}</section>`;
+function mainView(){
+  const it=S.item, p=S.project;
+  const dims = it.mode==='area' ? field('الطول (م)','item.L',it.L)+field('العرض (م)','item.W',it.W)+field('العدد','item.count',it.count)
+    : it.mode==='linear' ? field('الطول (م)','item.L',it.L)+field('العدد','item.count',it.count)
+    : field('طول الغرفة (م)','item.roomL',it.roomL)+field('عرض الغرفة (م)','item.roomW',it.roomW)+field('الارتفاع (م)','item.height',it.height)+field('أو المحيط (غرفة غير منتظمة)','item.perimeter',it.perimeter)
+      +`<label class="full row chk"><input type="checkbox" data-f="item.ceiling" ${it.ceiling?'checked':''} style="width:24px;min-height:24px"> أضف مساحة السقف (الطول × العرض)</label>`;
+  const openings = it.mode!=='walls' ? '' : `<h3 style="margin-top:14px">تنزيلات الأبواب والشبابيك</h3>
+    ${it.openings.map((o,i)=>`<div class="sub"><div class="grid">${select('النوع',`item.openings.${i}.kind`,o.kind,{door:'باب',window:'شباك'})}${field('العدد',`item.openings.${i}.n`,o.n)}${field('العرض (م)',`item.openings.${i}.w`,o.w)}${field('الارتفاع (م)',`item.openings.${i}.h`,o.h)}<button class="danger full" data-act="del" data-v="openings.${i}">حذف</button></div></div>`).join('')}
+    <div class="row"><button data-act="door">+ باب</button><button data-act="window">+ شباك</button></div>`;
+  const priceOpts = `<option value="">اختر من دليل الأسعار…</option>` + S.prices.map(x=>`<option value="${esc(x.id)}">${esc(x.brand)} — ${fmt(+x.price)} / ${esc(x.unit)}</option>`).join('');
+  const s1 = `<div class="chips">${Object.entries(TYPES).map(([k,[n]])=>`<button data-act="type" data-v="${k}" class="tc ${k===it.type?'on':''}"><b>${n}</b><small>${SUB[k]}</small></button>`).join('')}</div>`;
+  const s2 = `<div class="seg">${Object.entries(MODES).map(([k,n])=>`<button data-act="mode" data-v="${k}" class="${k===it.mode?'on':''}">${n}</button>`).join('')}</div>
+    ${field('اسم المكان أو الغرفة (اختياري)','item.title',it.title,'placeholder="مثلاً: صالة، غرفة نوم"')}<br>
+    <div class="inner"><div class="grid ${it.mode==='area'?'three':''}">${dims}</div>${openings}</div>
+    <div class="qtybox"><span class="mute">الكمية الصافية المحسوبة:</span><p id="qty" class="big"></p></div>`;
+  const s3 = `${it.type==='paint'||it.type==='velvet'?`<div class="inner"><h3>🎨 اختر ماركة الصبغ من دليلك</h3>${S.prices.filter(x=>x.category==='paint').length?`<div class="brands">${S.prices.filter(x=>x.category==='paint').map(x=>`<button data-act="paint" data-v="${esc(x.id)}" class="tc ${it.paintId===x.id?'on':''}"><b>${esc(x.brand)}</b><small>${+x.price?money(+x.price)+' / '+esc(x.unit):'أدخل السعر'}</small><small>تغطية ${fmt(factor(it.type==='velvet'?'velvetCov':'paintCov'))} م²</small></button>`).join('')}</div>`:'<p class="mute">لا توجد ماركات بعد.</p>'}<br><button data-act="tab" data-v="prices">+ تعديل / موازنة الأسعار</button></div>`:''}
+    <div class="inner"><h3>حاسبة المواد والتالف المتوقع</h3><div id="mats"></div><br>
+    <div class="row"><button class="gold" data-act="useMats">إضافة الكميات إلى مواد البند</button><button data-act="tab" data-v="account">تعديل المعاملات</button></div></div>
+    <div class="inner"><h3>📦 المواد المطلوبة</h3>
+    ${it.materials.map((m,i)=>`<div class="sub"><div class="mat">${field('المادة / الماركة',`item.materials.${i}.name`,m.name,'')}${select('الوحدة',`item.materials.${i}.unit`,m.unit,Object.fromEntries(UNITS.map(u=>[u,u])))}${field('العدد',`item.materials.${i}.qty`,m.qty)}${field('سعر الوحدة',`item.materials.${i}.price`,m.price)}<button class="danger full" data-act="del" data-v="materials.${i}">حذف المادة</button></div></div>`).join('')}
+    <div class="row">${S.prices.length?`<select id="pick" class="grow" aria-label="من دليل الأسعار">${priceOpts}</select>`:''}<button data-act="material">+ إضافة مادة</button></div>
+    <div id="matTotal"></div></div>`;
+  const s4 = `<button class="blue" style="width:100%" data-act="worker">👷 + إضافة عامل للبند</button><br><br>
+    ${it.workers.map((w,i)=>`<div class="sub"><div class="grid">${field('اسم العامل',`item.workers.${i}.name`,w.name,'list="names"')}${select('طريقة الأجر',`item.workers.${i}.pay`,w.pay,PAY)}
+      ${w.pay==='lump'?field('المبلغ',`item.workers.${i}.amount`,w.amount):w.pay==='meter'?field('أجر المتر',`item.workers.${i}.rate`,w.rate)+field('الأمتار (فارغ = كمية البند)',`item.workers.${i}.meters`,w.meters):field('اليومية',`item.workers.${i}.rate`,w.rate)+field('عدد الأيام',`item.workers.${i}.days`,w.days)}
+      <p class="full big" data-due="${i}"></p><button class="danger full" data-act="del" data-v="workers.${i}">حذف العامل</button></div></div>`).join('')}
+    <datalist id="names">${[...new Set(S.project.items.flatMap(x=>x.workers.map(w=>w.name)))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
+  const s5 = `<div class="inner"><h3>🚚 رول الدهان، أجور النقل، وحساب التالف</h3>
+    ${it.supplies.map((m,i)=>`<div class="price-row sub">${field('المستلزم',`item.supplies.${i}.name`,m.name,'')}${field('المبلغ',`item.supplies.${i}.amount`,m.amount)}<button class="x" aria-label="حذف" data-act="del" data-v="supplies.${i}">✕</button></div>`).join('')}
+    <div class="row"><button data-act="supply" data-v="رول دهان">+ رول دهان</button><button data-act="supply" data-v="">+ مستلزمات</button></div><br>
+    <div class="grid">${field('أجور نقل البند','item.transport',it.transport)}${select('طريقة حساب التالف','item.wasteMode',it.wasteMode,{percent:'نسبة من المواد %',amount:'مبلغ'})}
+    ${field(it.wasteMode==='percent'?'نسبة التالف %':'مبلغ التالف','item.waste',it.waste)}</div></div>
+    <div class="inner"><h3>💰 السعر المتفق عليه مع الزبون</h3><div class="grid">
+    ${select('طريقة التسعير','item.rateMode',it.rateMode,{meter:'سعر المتر الواحد (× الكمية)',fixed:'مبلغ مقطوع للبند'})}
+    ${it.rateMode==='meter'?field('سعر المتر للزبون','item.rate',it.rate):field('المبلغ الكلي للبند','item.fixed',it.fixed)}</div></div>
+    <div class="inner" id="isum"></div>
+    <button class="gold" style="width:100%;min-height:54px;font-size:1.1rem" data-act="add">${S.editing?'حفظ تعديل البند':'+ إضافة البند إلى كشف المشروع'}</button>
+    <button class="ghost" style="width:100%;margin-top:8px" data-act="clear">${S.editing?'إلغاء التعديل':'تفريغ الحقول'}</button>`;
+  const s6 = `<div class="grid">
+    <div class="full">${field('اسم الزبون أو المشروع','project.name',p.name,'')}</div>
+    ${field('اسم الزبون','project.client',p.client,'')}${field('هاتف الزبون (واتساب)','project.phone',p.phone,'inputmode="tel" dir="ltr"')}
+    <div class="full">${field('أجور النقل العامة للمشروع','project.generalTransport',p.generalTransport)}</div>
+    <label class="full row chk"><input type="checkbox" data-f="project.chargeTransport" ${p.chargeTransport?'checked':''} style="width:24px;min-height:24px"> تُضاف أجور النقل العامة على الزبون</label>
+    <label class="full">ملاحظات للزبون<textarea data-f="project.notes" rows="2">${esc(p.notes)}</textarea></label></div><br>
+    <div class="row"><button class="gold grow" data-act="save">${p.id?'💾 حفظ التعديلات':'💾 حفظ في مشاريعي'}</button><button class="danger" data-act="new">جديد</button></div><br>
+    ${p.items.map((x,i)=>{const c=calcItem(x);return `<div class="sub"><h3>${i+1}. ${esc(typeName(x))}${x.title?' — '+esc(x.title):''}</h3>
+      ${line('الكمية',fmt(c.qty)+' '+c.unit)}${line('للزبون',money(c.client))}${line('مواد ومصاريف وتالف',money(c.costs))}${line('أجور العمال',money(c.wages))}${line('الربح',money(c.profit),c.profit<0?'neg':'pos')}
+      <div class="row" style="margin-top:8px"><button data-act="edit" data-v="${i}">تعديل</button><button data-act="copy" data-v="${i}">تكرار</button><button class="danger" data-act="remove" data-v="${i}">حذف</button></div></div>`}).join('') || '<div class="empty">لا توجد بنود مضافة في كشف المشروع بعد</div>'}
+    <div class="sub" id="matsCard"></div><div class="sub" id="workersCard"></div>
+    <div class="inner" id="psum"></div>
+    <button class="wa" style="width:100%" data-act="wa" data-v="client">📲 واتساب للزبون</button>
+    <div class="grid" style="margin-top:8px"><button data-act="wacopy" data-v="client">نسخ للزبون</button><button data-act="print" data-v="client">🖨️ PDF للزبون</button>
+    <button data-act="print" data-v="internal">PDF داخلي</button><button data-act="wacopy" data-v="internal">نسخ ملخص داخلي</button></div>
+    <p class="mute" style="margin-top:8px">نسخة الزبون لا تعرض التكاليف ولا الأجور ولا الربح.</p>`;
+  return sec(1,'اختر نوع الديكور',s1)+sec(2,'أدخل القياسات',s2)+sec(3,'المواد وأسعار السوق (الخاصة بحسابك)',s3)+sec(4,'العمال وتوزيع الأجور',s4)
+    +sec(5,'الصرفيات الإضافية، النقل، التالف وسعر الزبون',s5)+sec(6,`كشف المشروع النهائي (${p.items.length} بنود)`,s6,'sec6');
+}
+const projectsView = () => `<section class="card"><h2>مشاريعي</h2>
+  <input id="search" placeholder="ابحث باسم المشروع أو الزبون" aria-label="بحث"><br><br>
+  ${S.projects.map(p=>`<div class="sub proj" data-s="${esc((p.name+' '+p.client).toLowerCase())}"><h3>${esc(p.name)}</h3>
+    <p class="mute">${esc(p.client||'بدون اسم زبون')} · ${new Date(p.updated_at).toLocaleDateString('en-GB')}</p>
+    ${line('للزبون',money(+p.client_total))}${line('صافي الربح',money(+p.profit),p.profit<0?'neg':'pos')}
+    <div class="row" style="margin-top:8px"><button class="gold" data-act="open" data-v="${esc(p.id)}">فتح</button><button class="danger" data-act="drop" data-v="${esc(p.id)}">حذف</button></div></div>`).join('') || '<p class="mute">لا توجد مشاريع محفوظة.</p>'}</section>`;
+const pricesView = () => `<section class="card"><h2>دليل الأصباغ وأسعار السوق</h2>
+  <p class="mute">تغيير السعر هنا لا يبدّل أسعار المشاريع المحفوظة.</p><br>
+  <button data-act="calcNames">إضافة أسماء مواد الحاسبة</button><br><br>
+  ${S.prices.map(p=>`<div class="sub"><div class="price-row"><label>${CATS[p.category]} / ${esc(p.unit)}<input data-brand="${esc(p.id)}" value="${esc(p.brand)}"></label>
+    <label>سعر الوحدة<input data-price="${esc(p.id)}" inputmode="decimal" value="${+p.price||''}" placeholder="0"></label>
+    <button class="x" aria-label="حذف" data-act="delPrice" data-v="${esc(p.id)}">✕</button></div></div>`).join('')}
+  ${S.prices.length?'':'<button class="gold" data-act="seed">إضافة الماركات الشائعة</button>'}</section>
+  <form id="addPrice" class="card"><h2>إضافة ماركة أو مادة</h2><div class="grid">
+    <label class="full">الاسم<input name="brand" required></label>
+    <label>الصنف<select name="category">${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+    <label>الوحدة<select name="unit">${UNITS.map(u=>`<option>${u}</option>`).join('')}</select></label>
+    <label class="full">السعر<input name="price" inputmode="decimal"></label>
+    <button class="gold full">إضافة</button></div></form>`;
+const accountView = () => `<form id="settings" class="card"><h2>إعدادات الحساب</h2>
+  <p class="mute" dir="auto">${esc(S.user.email)}</p>
+  <label>اسم الشركة (يظهر في الطباعة والواتساب)<input name="company" value="${esc(S.settings.company)}"></label>
+  <label>العملة<input name="currency" required value="${esc(S.settings.currency)}"></label>
+  <label>عرض المبالغ<select name="units"><option value="full" ${S.settings.units!=='k'?'selected':''}>كاملة (270,000)</option><option value="k" ${S.settings.units==='k'?'selected':''}>بالآلاف (270 ألف)</option></select></label><br>
+  <button class="gold" style="width:100%">حفظ الإعدادات</button></form>
+  <form id="calcf" class="card" style="margin-top:12px"><h2>معاملات حساب المواد</h2>
+  <p class="mute">قيم تقديرية، عدّلها حسب طريقة شغلك ومقاسات سوقك. الخانة الفارغة ترجع للقيمة الافتراضية.</p>
+  ${FACTORS.map(([g,l])=>`<h3 style="margin-top:14px">${g}</h3><div class="grid">${l.map(([k,n,d])=>`<label>${n}<input name="${k}" inputmode="decimal" value="${esc(S.settings.calc?.[k]??'')}" placeholder="${d}"></label>`).join('')}</div>`).join('')}
+  <br><button class="gold" style="width:100%">حفظ المعاملات</button></form>
+  <button class="danger" style="width:100%" data-act="logout">${S.user.id==='demo'?'الخروج من وضع التجربة':'تسجيل الخروج'}</button>`;
+
+function render(){
+  if(!S.user) return;
+  const y=scrollY, demo=S.user.id==='demo';
+  const view={main:mainView,projects:projectsView,prices:pricesView,account:accountView}[S.tab]();
+  $('#app').innerHTML = `<header><div class="hrow"><span class="brand">السديم</span><div class="hmid"><span class="pill">${demo?'تجريبي على هذا الجهاز':'محفوظ بحسابك'}</span><span class="mute hsub" dir="auto">${esc(S.settings.company||(demo?'':S.user.email))}</span></div></div>
+    <div class="hbtns">${S.tab!=='main'?'<button class="gold" data-act="tab" data-v="main">← الرجوع للحساب</button>':''}
+    <button data-act="tab" data-v="projects" class="${S.tab==='projects'?'on':''}">📁 مشاريعي (${S.projects.length})</button>
+    <button data-act="tab" data-v="prices" class="${S.tab==='prices'?'on':''}">🎨 دليل الأسعار</button>
+    <button data-act="tab" data-v="account" class="${S.tab==='account'?'on':''}">⚙️ ${esc(S.settings.currency)} / خروج</button></div></header>
+    <main>${view}</main><div id="bar" class="bar"></div>`;
+  totals(); scrollTo(0,y);
+}
+function totals(){
+  const t = calcProject(S.project), bar=$('#bar');
+  const tile=(k,v,cls='')=>`<div class="tile ${cls}"><span>${k}</span><b>${short(v)}</b><small>${curTxt()}</small></div>`;
+  if(bar) bar.innerHTML = tile('مواد + صرفيات',t.costs)+tile('أجور العمال',t.wages,'b')+tile('صافي ربحك',t.profit,t.profit<0?'neg':'pos')+tile('إجمالي الزبون',t.client,'g');
+  if(S.tab!=='main' || !$('#qty')) return;
+  const c = calcItem(S.item), e = estimate(S.item);
+  $('#qty').innerHTML = `${fmt(c.qty)} ${c.unit}` + (S.item.mode==='walls'?`<br><span class="mute">المحيط ${fmt(c.per)} × الارتفاع = ${fmt(c.gross)} − التنزيلات ${fmt(c.cut)}${S.item.ceiling?' + السقف '+fmt(c.ceil):''}</span>`+(S.item.ceiling&&!c.ceil?'<br><span class="neg">أدخل طول الغرفة وعرضها لحساب السقف</span>':'')+(c.cut>c.gross&&c.gross?'<br><span class="neg">التنزيلات أكبر من مساحة الجدران</span>':''):'');
+  $('#mats').innerHTML = e.out.map(matLine).join('') || `<p class="mute">${e.why}</p>`;
+  $('#matTotal').innerHTML = line('إجمالي كلفة المواد الأساسية',money(c.materials),'big');
+  document.querySelectorAll('[data-due]').forEach(el=>el.textContent='المستحق: '+fmt(c.workers[el.dataset.due].due)+' '+S.settings.currency);
+  $('#isum').innerHTML = line('سعر الزبون',money(c.client))+line('المواد',money(c.materials))+line('المستلزمات',money(c.supplies))+line('نقل البند',money(c.transport))+line('التالف',money(c.waste))+line('العمال',money(c.wages))+line('صافي ربحك',money(c.profit),'big '+(c.profit<0?'neg':'pos'));
+  const pm = projectMaterials(S.project);
+  $('#matsCard').innerHTML = '<h3>قائمة مواد الموقع</h3>'+(pm.length?pm.map(matLine).join('')+'<br><button data-act="copyMats">نسخ قائمة المواد</button>':'<p class="mute">تظهر بعد إضافة بنود بقياساتها.</p>');
+  $('#workersCard').innerHTML = '<h3>مستحقات العمال</h3>'+(t.workers.map(([n,d])=>line(esc(n),money(d))).join('')||'<p class="mute">لا يوجد عمال.</p>');
+  $('#psum').innerHTML = line('إجمالي الزبون',money(t.client),'big')+line('التكاليف (مع النقل العام)',money(t.costs))+line('أجور العمال',money(t.wages))+line('صافي الربح',money(t.profit),'big '+(t.profit<0?'neg':'pos'));
+}
+
+/* ---------- التصدير ---------- */
+function summaryText(kind){
+  const p=S.project, t=calcProject(p), m=n=>`${fmt(n)} ${S.settings.currency}`, inner=kind==='internal';
+  const out = [`*${S.settings.company||'السديم'}*`, `${inner?'كشف داخلي':'عرض سعر'}: ${p.name||'مشروع'}`];
+  if(p.client) out.push(`الزبون: ${p.client}`);
+  out.push(`التاريخ: ${today()}`,'');
+  t.rows.forEach(({it,c},i)=>{
+    out.push(`${i+1}. ${typeName(it)}${it.title?' - '+it.title:''}`, `   ${fmt(c.qty)} ${c.unit} = ${m(c.client)}`);
+    if(inner) out.push(`   التكاليف ${m(c.costs)} | العمال ${m(c.wages)} | الربح ${m(c.profit)}`);
+  });
+  if(t.charged) out.push(`أجور النقل: ${m(t.charged)}`);
+  out.push('', `*الإجمالي: ${m(t.client)}*`);
+  if(inner){
+    out.push(`التكاليف: ${m(t.costs)}`, `أجور العمال: ${m(t.wages)}`, `صافي الربح: ${m(t.profit)}`);
+    if(t.workers.length) out.push('', 'مستحقات العمال:', ...t.workers.map(([n,d])=>`- ${n}: ${m(d)}`));
+  }
+  if(p.notes&&!inner) out.push('', p.notes);
+  return out.join('\n');
+}
+function printSheet(kind){
+  const p=S.project, t=calcProject(p), inner=kind==='internal';
+  const head = ['#','البند','الكمية', ...(inner?['للزبون','التكاليف','العمال','الربح']:['سعر المتر','المبلغ'])];
+  const rows = t.rows.map(({it,c},i)=>[i+1, esc(typeName(it))+(it.title?'<br>'+esc(it.title):''), fmt(c.qty)+' '+c.unit,
+    ...(inner?[money(c.client),money(c.costs),money(c.wages),money(c.profit)]:[it.rateMode==='meter'?money(num(it.rate)):'مقطوع',money(c.client)])]);
+  const table = (h,r) => `<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('#print').innerHTML = `<div class="head"><div><h1>${esc(S.settings.company||'السديم')}</h1><div>${inner?'كشف داخلي (سري)':'عرض سعر'}</div></div>
+    <div>التاريخ: ${today()}<br>المشروع: ${esc(p.name||'—')}<br>الزبون: ${esc(p.client||'—')}<br><span dir="ltr">${esc(p.phone)}</span></div></div>
+    ${table(head,rows)}
+    ${table(['الملخص','المبلغ'],[...(t.charged?[['أجور النقل',money(t.charged)]]:[]),['<b>الإجمالي</b>','<b>'+money(t.client)+'</b>'],
+      ...(inner?[['التكاليف (مع النقل العام)',money(t.costs)],['أجور العمال',money(t.wages)],['<b>صافي الربح</b>','<b>'+money(t.profit)+'</b>']]:[])])}
+    ${inner&&t.workers.length?'<h2>مستحقات العمال</h2>'+table(['العامل','المستحق'],t.workers.map(([n,d])=>[esc(n),money(d)])):''}
+    ${!inner&&p.notes?'<h3>ملاحظات</h3><p style="white-space:pre-wrap">'+esc(p.notes)+'</p>':''}`;
+  const old=document.title; document.title=`${p.name||'كشف'} - ${inner?'داخلي':'للزبون'}`;
+  window.print(); setTimeout(()=>document.title=old,500);
+}
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); }
+  catch{
+    const a=document.createElement('textarea'); a.value=text; document.body.append(a); a.select();
+    const done=document.execCommand('copy'); a.remove(); if(!done) return toast('تعذر النسخ');
+  }
+  toast('تم النسخ، الصقه في واتساب');
+}
+function waPhone(v){
+  let d=String(v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'').replace(/^00/,'');
+  return /^07\d{9}$/.test(d) ? '964'+d.slice(1) : d;
+}
+
+/* ---------- الأحداث ---------- */
+const canLeave = () => !S.dirty || confirm('في المشروع الحالي تغييرات غير محفوظة. هل تريد تجاهلها؟');
+const changed = () => { S.dirty=true; keepDraft(); };
+const actions = {
+  tab(v){ S.tab=v; render(); scrollTo(0,0); },
+  auth(v){ authScreen(v); },
+  demo(){ startDemo(); },
+  unlink(){ store.del('sadeem:config'); location.reload(); },
+  async logout(){
+    if(S.user.id==='demo'){ store.del('sadeem:isDemo'); location.reload(); return; }
+    if(S.dirty && !confirm('توجد تغييرات غير محفوظة وستُحذف من هذا الجهاز. متابعة؟')) return;
+    store.del(draftKey()); reset(); await sb.auth.signOut(); authScreen();
+  },
+  type(v){ S.item.type=v; S.item.mode=TYPES[v][1]; changed(); render(); },
+  mode(v){ S.item.mode=v; changed(); render(); },
+  door(){ S.item.openings.push({kind:'door',w:'0.9',h:'2.1',n:'1'}); changed(); render(); },
+  window(){ S.item.openings.push({kind:'window',w:'1.2',h:'1.2',n:'1'}); changed(); render(); },
+  material(){ S.item.materials.push({name:'',unit:'عبوة',qty:'1',price:''}); changed(); render(); },
+  supply(v){ S.item.supplies.push({name:v,amount:''}); changed(); render(); },
+  worker(){ S.item.workers.push({name:'',pay:'lump',amount:'',rate:'',meters:'',days:'1'}); changed(); render(); },
+  paint(v){ S.item.paintId = S.item.paintId===v ? '' : v; changed(); render(); },
+  del(v){ const [k,i]=v.split('.'); S.item[k].splice(+i,1); changed(); render(); },
+  useMats(){
+    const e=estimate(S.item); if(!e.out.length) return toast(e.why);
+    const rows=e.out.map(m=>{
+      const p=S.prices.find(x=>x.brand===m.name && x.unit===m.unit);
+      return {name:m.name, unit:m.unit, qty:String(buy(m)), price:p&&+p.price?String(+p.price):'', auto:true};
+    });
+    S.item.materials=[...S.item.materials.filter(m=>!m.auto), ...rows];
+    S.item.waste=''; changed(); render(); toast('أضيفت الكميات مع تالفها. راجع أسعار الوحدات');
+  },
+  copyMats(){
+    const l=projectMaterials(S.project).map(m=>`- ${m.name}: ${fmt(buy(m))} ${m.unit}`);
+    return copyText([`*قائمة مواد: ${S.project.name||'مشروع'}*`,...l].join('\n'));
+  },
+  async calcNames(){
+    const all=[['board','لوح جبس بورد','لوح'],['other','چنا','قطعة'],['other','أوميغا','قطعة'],['other','زاوية حديد','قطعة'],['other','تعاليق','قطعة'],['other','براغي','قطعة'],
+      ['other','شريط فواصل','متر'],['putty','معجون فواصل','كغم'],['other','أساس','سطل'],['putty','معجون ساتن','كيس'],['board','لوح بديل خشب','لوح'],['board','لوح بديل رخام','لوح'],
+      ['board','لوح بديل شيبورد','لوح'],['other','لاصق','أنبوب'],['other','قطعة بروفايل','قطعة']];
+    const miss=all.filter(([,b,u])=>!S.prices.some(p=>p.brand===b&&p.unit===u));
+    if(!miss.length) return toast('كل المواد موجودة في الدليل');
+    S.prices.push(...await db.addPrices(miss.map(([category,brand,unit])=>({category,brand,unit,price:0})))); render(); toast('أضيفت، أدخل أسعارها');
+  },
+  add(){
+    const c=calcItem(S.item);
+    if(!c.qty && S.item.rateMode==='meter') return toast('أدخل قياسات البند أولاً');
+    const i=S.project.items.findIndex(x=>x.id===S.item.id);
+    if(i>=0) S.project.items[i]=S.item; else S.project.items.push(S.item);
+    S.item=newItem(S.item.type); S.editing=false; S.tab='main'; changed(); render(); $('#sec6')?.scrollIntoView(); toast('تمت الإضافة إلى كشف المشروع');
+  },
+  clear(){ const was=S.editing; if(!was && itemTouched() && !confirm('تفريغ حقول البند؟')) return; S.item=newItem(S.item.type); S.editing=false; keepDraft(); render(); },
+  edit(v){
+    if(!S.editing && itemTouched() && !confirm('يوجد بند لم يُضف إلى الكشف. هل تريد تجاهله؟')) return;
+    S.item=structuredClone(S.project.items[+v]); S.editing=true; S.tab='main'; keepDraft(); render(); scrollTo(0,0);
+  },
+  copy(v){ const x=structuredClone(S.project.items[+v]); x.id=uid(); S.project.items.splice(+v+1,0,x); changed(); render(); },
+  remove(v){
+    if(!confirm('حذف هذا البند؟')) return;
+    const [x]=S.project.items.splice(+v,1); if(S.item.id===x.id){ S.item=newItem(); S.editing=false; } changed(); render();
+  },
+  new(){ if(!canLeave()) return; S.project=newProject(); S.item=newItem(); S.editing=false; S.dirty=false; S.tab='main'; keepDraft(); render(); scrollTo(0,0); },
+  async save(){
+    const p=S.project, who=S.user.id;
+    if(!p.name.trim()) return toast('اكتب اسم المشروع أولاً');
+    if(itemTouched() && !confirm('يوجد بند في الأقسام أعلاه لم يُضف أو لم يُحفظ تعديله. حفظ المشروع بدونه؟')) return;
+    const t=calcProject(p), {id,...data}=p, snapshot=JSON.stringify(p);
+    const newId = await db.saveProject(id, {name:p.name.trim(), client:p.client.trim(), data:structuredClone(data), client_total:t.client, profit:t.profit});
+    if(S.user?.id!==who || S.project!==p) return;
+    p.id=newId; S.dirty = JSON.stringify({...p,id}) !== snapshot; keepDraft();
+    S.projects=await db.listProjects(); render(); toast('تم حفظ المشروع');
+  },
+  async open(v){
+    if(!canLeave()) return;
+    const r=await db.getProject(v);
+    S.project={...newProject(),...r.data,id:r.id}; S.item=newItem(); S.editing=false; S.dirty=false; S.tab='main'; keepDraft(); render(); $('#sec6')?.scrollIntoView();
+  },
+  async drop(v){
+    if(!confirm('حذف المشروع نهائياً؟')) return;
+    await db.deleteProject(v);
+    if(S.project.id===v){ S.project.id=null; S.dirty=true; keepDraft(); }
+    S.projects=S.projects.filter(p=>p.id!==v); render();
+  },
+  async seed(){ S.prices.push(...await db.addPrices(SEED.map(([category,brand,unit])=>({category,brand,unit,price:0})))); render(); },
+  async delPrice(v){ if(!confirm('حذف هذه المادة من الدليل؟')) return; await db.deletePrice(v); S.prices=S.prices.filter(p=>p.id!==v); render(); },
+  wa(v){
+    if(!S.project.items.length) return toast('الكشف فارغ');
+    window.open(`https://wa.me/${waPhone(S.project.phone)}?text=${encodeURIComponent(summaryText(v))}`,'_blank','noopener');
+  },
+  wacopy(v){ if(!S.project.items.length) return toast('الكشف فارغ'); return copyText(summaryText(v)); },
+  print(v){ if(!S.project.items.length) return toast('الكشف فارغ'); printSheet(v); }
+};
+document.addEventListener('click', async e => {
+  const b=e.target.closest('[data-act]'); if(!b||b.disabled) return;
+  b.disabled=true;
+  try{ await actions[b.dataset.act](b.dataset.v); }catch(err){ console.error(err); toast(arError(err)); }
+  finally{ b.disabled=false; }
+});
+function setPath(path,value){
+  const keys=path.split('.'), last=keys.pop();
+  keys.reduce((o,k)=>o[k],S)[last]=value;
+}
+document.addEventListener('input', e => {
+  const el=e.target;
+  if(el.id==='search'){ const q=el.value.trim().toLowerCase(); document.querySelectorAll('.proj').forEach(x=>x.hidden=!x.dataset.s.includes(q)); return; }
+  if(!el.dataset.f || el.tagName==='SELECT' || el.type==='checkbox') return;
+  setPath(el.dataset.f, el.value); changed(); totals();
+});
+document.addEventListener('change', async e => {
+  const el=e.target;
+  try{
+    if(el.id==='pick' && el.value){
+      const p=S.prices.find(x=>x.id===el.value);
+      S.item.materials.push({name:p.brand,unit:p.unit,qty:'1',price:String(+p.price||'')}); changed(); render();
+    } else if(el.dataset.f && (el.tagName==='SELECT'||el.type==='checkbox')){
+      setPath(el.dataset.f, el.type==='checkbox'?el.checked:el.value); changed(); render();
+    } else if(el.dataset.price || el.dataset.brand){
+      const id=el.dataset.price||el.dataset.brand, p=S.prices.find(x=>x.id===id);
+      const v = el.dataset.price ? {price:num(el.value)} : {brand:el.value.trim()};
+      if(v.brand===''){ el.value=p.brand; return; }
+      await db.updatePrice(id,v); Object.assign(p,v); toast('تم الحفظ');
+    }
+  }catch(err){ toast(arError(err)); }
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f=e.target, v=Object.fromEntries(new FormData(f)), btn=f.querySelector('button');
+  btn.disabled=true;
+  try{
+    if(f.id==='setup'){
+      if(isSecretKey(v.key.trim())) return setupScreen('هذا مفتاح سري. استخدم المفتاح العام فقط، ولا تضع السري في أي صفحة');
+      store.set('sadeem:config',{url:v.url.trim().replace(/\/+$/,''),key:v.key.trim()}); boot(); if(sb && !S.user) authScreen();
+    } else if(f.id==='auth'){
+      const mode=f.dataset.mode, back=location.origin+location.pathname;
+      if(mode==='in') ok(await sb.auth.signInWithPassword({email:v.email,password:v.password}));
+      else if(mode==='up'){
+        const d=ok(await sb.auth.signUp({email:v.email,password:v.password,options:{data:{company:v.company},emailRedirectTo:back}}));
+        if(!d.session) authScreen('in','تم إنشاء الحساب. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.');
+      } else if(mode==='forgot'){ ok(await sb.auth.resetPasswordForEmail(v.email,{redirectTo:back})); authScreen('in','إن كان البريد مسجلاً فستصلك رسالة الاستعادة.'); }
+      else { const d=ok(await sb.auth.updateUser({password:v.password})); window.sadeemRecovered(d.user); toast('تم تغيير كلمة المرور'); }
+    } else if(f.id==='settings'){
+      const s={company:v.company.trim(),currency:v.currency.trim()||'د.ع',units:v.units==='k'?'k':'full'};
+      await db.saveSettings({...S.settings,...s}); S.settings={...S.settings,...s}; render(); toast('تم الحفظ');
+    } else if(f.id==='calcf'){
+      await db.saveSettings({...S.settings,calc:v}); S.settings.calc=v; render(); toast('تم حفظ المعاملات');
+    } else if(f.id==='addPrice'){
+      if(!v.brand.trim()) return toast('اكتب الاسم');
+      S.prices.push(...await db.addPrices([{category:v.category,brand:v.brand.trim(),unit:v.unit,price:num(v.price)}])); render(); toast('تمت الإضافة');
+    }
+  }catch(err){
+    const m=f.querySelector('#authMsg'); if(m){ m.textContent=arError(err); m.className='neg'; } else toast(arError(err));
+  }finally{ btn.disabled=false; }
+});
+boot();
+</script>
+</body>
+</html>
